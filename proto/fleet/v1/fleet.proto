@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package fleet.v1;
+
+option go_package = "github.com/ColdZERIO/deepcore-contracts/gen/go/fleet/v1;fleetv1";
+
+enum DroneType {
+  DRONE_TYPE_UNSPECIFIED = 0;
+  DRONE_TYPE_SCOUT = 1;
+  DRONE_TYPE_MINING = 2;
+  DRONE_TYPE_TRANSPORT = 3;
+}
+
+enum DroneStatus {
+  DRONE_STATUS_UNSPECIFIED = 0;
+  DRONE_STATUS_DOCKED = 1;
+  DRONE_STATUS_FLYING = 2;
+  DRONE_STATUS_SCANNING = 3;
+  DRONE_STATUS_MINING = 4;
+  DRONE_STATUS_RETURNING = 5;
+  DRONE_STATUS_UNLOADING = 6;
+  DRONE_STATUS_CHARGING = 7;
+  DRONE_STATUS_OFFLINE = 8;
+}
+
+message Drone {
+  string id = 1;
+  string name = 2;
+  DroneType type = 3;
+  DroneStatus status = 4;
+  uint32 battery_percent = 5;
+  int64 cargo_capacity_kg = 6;
+  int64 current_cargo_kg = 7;
+}
+
+service FleetService {
+  rpc GetDrone(GetDroneRequest) returns (GetDroneResponse);
+  rpc ListDrones(ListDronesRequest) returns (ListDronesResponse);
+}
+
+message GetDroneRequest {
+  string id = 1;
+}
+
+message GetDroneResponse {
+  Drone drone = 1;
+}
+
+message ListDronesRequest {
+  DroneType type = 1;
+  DroneStatus status = 2;
+}
+
+message ListDronesResponse {
+  repeated Drone drones = 1;
+  int64 total = 2;
+}
